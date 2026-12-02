@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import styles from "./point.module.css";
+import Videos, {type VideoConfig} from "./videos";
 
-type Point = { id: string; cityId: string; name: string; enabled: boolean; assignedVisibleSeconds: number; screenSchedule?: { enabled: boolean; off: string; on: string } };
+type Point = { id: string; cityId: string; name: string; enabled: boolean; assignedVisibleSeconds: number; videoConfig?: VideoConfig; screenSchedule?: { enabled: boolean; off: string; on: string } };
 type Service = { id: string; label: string; channel: string; visual?: string; enabled: boolean; definitionId?: string; maxPending: number; timeoutSeconds: number; sortOrder: number };
 const taxiBrands = {
   cotrasangil: styles.cotrasangil,
@@ -21,7 +22,7 @@ type Overview = {
 };
 const route = "/api/ctcc/mall-point/admin/points";
 const labels: Record<string, string> = { PENDING: "Pendiente", ASSIGNED: "Asignado", EXPIRED: "Expirado", CANCELLED: "Cancelado" };
-const views = ["Resumen", "Servicios", "Centrales", "Dispositivos", "Pantalla", "Seguridad", "Reportes"];
+const views = ["Resumen", "Servicios", "Centrales", "Dispositivos", "Pantalla", "Videos", "Seguridad", "Reportes"];
 
 async function api<T>(path: string, body?: object): Promise<T> {
   const response = await fetch(path, {
@@ -250,6 +251,7 @@ export default function MallPointPage() {
         </form>
         <p>Puedes despertarla con el botón físico a cualquier hora. Permanecerá encendida hasta el siguiente apagado programado.</p>
       </section>}
+      {view === "Videos" && <section className={styles.panel}><Videos key={id} pointId={id} initial={current.point.videoConfig}/></section>}
       {view === "Seguridad" && <section className={styles.panel}><h2>Clave de salida</h2>
         <form className={styles.form} onSubmit={(event) => {
           event.preventDefault();
