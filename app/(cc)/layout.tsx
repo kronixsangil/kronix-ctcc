@@ -15,7 +15,7 @@ const NAV_GROUPS = [
   { label: "Centros Comerciales", items: [{ href: "/centros-comerciales/punto-digital", label: "Punto Digital" }, { href: "/centros-comerciales/san-gil-plaza", label: "San Gil Plaza" }, { href: "/centros-comerciales/cc-el-puente", label: "CC El Puente" }] },
   { label: "Aliados", items: [{ href: "/establishments", label: "Establecimientos" }] },
   { label: "Servicios", items: [{ href: "/buyer", label: "Clientes" }, { href: "/orders", label: "Órdenes" }, { href: "/drivers", label: "Trabajadores" }, { href: "/services", label: "Servicios" }, { href: "/notifications", label: "Notificaciones" }] },
-  { label: "Carga", items: [{ href: "/carga", label: "Rutas" }, { href: "/carga/corredores", label: "Ciudades de Carga" }, { href: "/carga/cuentas", label: "Cuentas y Vehículos" }, { href: "/carga/soporte", label: "Soporte" }, { href: "/carga/solicitudes", label: "Solicitudes y reservas" }] },
+  { label: "Carga", items: [{ href: "/carga", label: "Rutas" }, { href: "/carga/corredores", label: "Ciudades de Carga" }, { href: "/carga/cuentas", label: "Cuentas y Vehículos" }, { href: "/carga/soporte", label: "Soporte" }, { href: "/carga/solicitudes", label: "Solicitudes y reservas" }, { href: "/carga/mercado", label: "Mercado, planes y pagos" }] },
   { label: "Ruta", items: [{ href: "/ruta-kronix/routes", label: "Ruta KroniX" }, { href: "/ruta-kronix/drivers", label: "Conductores Ruta" }, { href: "/ruta-kronix/payments", label: "Pagos Ruta" }, { href: "/ruta-kronix/operations", label: "Operación Ruta" }, { href: "/ruta-kronix/support", label: "Soporte" }, { href: "/ruta-kronix/notifications", label: "Notificaciones Ruta" }] },
   { label: "Admin", items: [{ href: "/cities", label: "Ciudades" }, { href: "/quality", label: "Calidad" }, { href: "/finance", label: "Finanzas" }, { href: "/legal", label: "Legal" }, { href: "/security", label: "Seguridad" }] },
 ];
@@ -497,7 +497,8 @@ useEffect(() => {
   function pendingForHref(href: string) {
     if(href==='/carga/cuentas')return cargaPending.vehicles+cargaPending.access;
     if(href==='/carga/soporte')return cargaPending.support;
-    if(href==='/carga/solicitudes')return cargaPending.requests+cargaPending.payments;
+    if(href==='/carga/solicitudes')return cargaPending.requests;
+    if(href==='/carga/mercado')return cargaPending.payments;
     if (href === "/drivers") return workerOnboardingPendingCount;
     if (href === "/ruta-kronix/drivers") return carpoolDriverPendingCount;
     if (href === "/ruta-kronix/payments") return carpoolPaymentPendingCount;
