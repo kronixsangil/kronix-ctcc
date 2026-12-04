@@ -10,6 +10,7 @@ import { CtccCityProvider, useCtccCity } from "./components/CtccCityContext";
 const TOP_NAV = [
   { href: "/dashboard", label: "Panel General" },
   { href: "/users", label: "Usuarios KroniX" },
+  { href: "/credi-app", label: "Credi-App" },
 ];
 const NAV_GROUPS = [
   { label: "Centros Comerciales", items: [{ href: "/centros-comerciales/punto-digital", label: "Punto Digital" }, { href: "/centros-comerciales/san-gil-plaza", label: "San Gil Plaza" }, { href: "/centros-comerciales/cc-el-puente", label: "CC El Puente" }] },
@@ -257,7 +258,7 @@ function ControlCenterContent({
   const cargaPage = pathname === '/carga' || pathname.startsWith('/carga/');
   const [cargaPending,setCargaPending]=useState({requests:0,payments:0,vehicles:0,support:0,access:0});
   const canUseCarga = actorRole === 'SUPERADMIN' || (actorRole === 'ADMIN' && !actorCityId);
-  const globalOnlyPage = pathname.startsWith('/security') || pathname.startsWith('/users') || pathname.startsWith('/ruta-kronix');
+  const globalOnlyPage = pathname.startsWith('/credi-app') || pathname.startsWith('/security') || pathname.startsWith('/users') || pathname.startsWith('/ruta-kronix');
   useEffect(() => {
     if (authChecked && accessAllowed && ((!canUseGlobal && globalOnlyPage) || (cargaPage && !canUseCarga))) router.replace('/dashboard');
   }, [authChecked, accessAllowed, canUseGlobal, globalOnlyPage, cargaPage, canUseCarga, router]);
@@ -574,7 +575,7 @@ useEffect(() => {
                 </div>
 
                 <ul className="space-y-1">
-                  {TOP_NAV.filter(item => canUseGlobal || item.href !== "/users").map((item) => {
+                  {TOP_NAV.filter(item => canUseGlobal || !["/users","/credi-app"].includes(item.href)).map((item) => {
                     const active = isActive(pathname, item.href);
                     return (
                       <li key={item.href}>
