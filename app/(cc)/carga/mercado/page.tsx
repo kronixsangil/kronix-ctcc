@@ -123,6 +123,11 @@ export default function MarketAdmin() {
       {notice && <p role="status">{notice}</p>}
       {data && (
         <>
+          <details>
+            <summary>Pruebas gratis · 45 días ({(data.trials??[]).filter((a:any)=>a.active).length} activas)</summary>
+            <p>Empiezan con la primera aprobación. No se reinician al volver a aprobar. Las conexiones aceptadas durante la prueba no generan cobro; los destacados son opcionales y se pagan aparte. Los mensuales pagados conservan su vigencia.</p>
+            <table><thead><tr><th>Transportador</th><th>Inicio</th><th>Finalización</th><th>Estado</th></tr></thead><tbody>{(data.trials??[]).map((a:any)=><tr key={a.id}><td>{a.name}</td><td>{new Date(a.trial_started_at).toLocaleDateString('es-CO')}</td><td>{new Date(a.trial_until).toLocaleDateString('es-CO')}</td><td>{a.active?`${a.days_left} días restantes`:'Finalizada'}</td></tr>)}</tbody></table>
+          </details>
           <form onSubmit={(e) => void save(e)}>
             <h2>Modalidades comerciales</h2>
             <p>
