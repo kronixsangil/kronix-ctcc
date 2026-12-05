@@ -1,5 +1,6 @@
 //app\(cc)\legal\page.tsx
 "use client";
+import Operations from "../credi-app/operations";
 import AcademyTab from "./components/AcademyTab";
 
 import { useState } from "react";
@@ -8,7 +9,7 @@ import LegalStoresTab from "./components/LegalStoresTab";
 import LegalBuyersTab from "./components/LegalBuyersTab";
 import LegalDocumentsTab from "./components/LegalDocumentsTab";
 
-type Tab = "DRIVERS" | "STORES" | "BUYERS" | "DOCUMENTS" | "ACADEMY";
+type Tab = "DRIVERS" | "STORES" | "BUYERS" | "DOCUMENTS" | "ACADEMY" | "CREDI";
 
 function TabButton({
   active,
@@ -59,6 +60,7 @@ export default function LegalPage() {
             <TabButton active={tab === "STORES"} label="Tiendas" onClick={() => setTab("STORES")} />
             <TabButton active={tab === "BUYERS"} label="Clientes" onClick={() => setTab("BUYERS")} />
             <TabButton active={tab === "ACADEMY"} label="Academia" onClick={() => setTab("ACADEMY")} />
+            <TabButton active={tab === "CREDI"} label="Credi KroniX" onClick={() => setTab("CREDI")} />
             <TabButton active={tab === "DOCUMENTS"} label="Documentos" onClick={() => setTab("DOCUMENTS")} />
           </div>
         </div>
@@ -68,6 +70,7 @@ export default function LegalPage() {
       {tab === "STORES" ? <LegalStoresTab /> : null}
       {tab === "BUYERS" ? <LegalBuyersTab /> : null}
       {tab === "DOCUMENTS" ? <LegalDocumentsTab /> : null}
+      {tab === "CREDI" ? <Operations section="legal" /> : null}
       {tab === "ACADEMY" ? <AcademyTab /> : null}
     </main>
   );
