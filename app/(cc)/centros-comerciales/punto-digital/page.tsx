@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import styles from "./point.module.css";
 import Videos, {type VideoConfig} from "./videos";
 
-type Point = { id: string; cityId: string; name: string; enabled: boolean; assignedVisibleSeconds: number; videoConfig?: VideoConfig; screenSchedule?: { enabled: boolean; off: string; on: string } };
+type Point = { id: string; cityId: string; name: string; enabled: boolean; assignedVisibleSeconds: number; videoConfig?: VideoConfig; deliveryQueueConfig?: {enabled:boolean;maxDrivers:number}; screenSchedule?: { enabled: boolean; off: string; on: string } };
 type Service = { id: string; label: string; channel: string; visual?: string; enabled: boolean; definitionId?: string; maxPending: number; timeoutSeconds: number; sortOrder: number };
 const taxiBrands = {
   cotrasangil: styles.cotrasangil,
@@ -22,7 +22,7 @@ type Overview = {
 };
 const route = "/api/ctcc/mall-point/admin/points";
 const labels: Record<string, string> = { PENDING: "Pendiente", ASSIGNED: "Asignado", EXPIRED: "Expirado", CANCELLED: "Cancelado" };
-const views = ["Resumen", "Servicios", "Centrales", "Dispositivos", "Pantalla", "Videos", "Seguridad", "Reportes"];
+const views = ["Resumen", "Servicios", "Centrales", "Dispositivos", "Pantalla", "Videos", "Turnos", "Seguridad", "Reportes"];
 
 async function api<T>(path: string, body?: object): Promise<T> {
   const response = await fetch(path, {
@@ -195,6 +195,20 @@ export default function MallPointPage() {
           {!current.tickets.length && <p>Sin solicitudes registradas.</p>}
         </section>
       </>}
+      {view === "Turnos" && <section className={styles.panel}><h2>Turnos de domiciliarios</h2>
+        <p>Configuración independiente para {current.point.name}. Solo se aplica a domicilios solicitados desde este Punto Digital.</p>
+        <form className={styles.form} key={current.point.id+JSON.stringify(current.point.deliveryQueueConfig)} onSubmit={event=>{
+          event.preventDefault();const values=new FormData(event.currentTarget);
+          void save({action:"delivery-queue",enabled:values.has("enabled"),maxDrivers:Number(values.get("maxDrivers"))});
+        }}>
+          <label className={styles.check}><input name="enabled" type="checkbox" defaultChecked={current.point.deliveryQueueConfig?.enabled??true}/> Habilitar reservas de turno</label>
+          <label>Máximo de domiciliarios en fila<input name="maxDrivers" type="number" min="1" max="20" required defaultValue={current.point.deliveryQueueConfig?.maxDrivers??5}/></label>
+          <button disabled={busy}>Guardar turnos</button>
+        </form>
+        <p>Cada oferta es exclusiva durante <strong>30 segundos</strong>. Si vence, el trabajador pierde su lugar y la solicitud pasa al siguiente. Al aceptar también se consume el turno.</p>
+        <p>Sin turnos disponibles, la solicitud se ofrece a todos los domiciliarios autorizados, sin prioridad por nivel. Los demás servicios conservan sus reglas.</p>
+        <p>Reducir el cupo conserva las reservas actuales y bloquea nuevas entradas hasta liberar espacio. La pantalla muestra las primeras cinco placas para mantener su tamaño.</p>
+      </section>}
       {view === "Servicios" && <div className={styles.cards}>
         <section className={styles.panel}><h2>Llamados en el tablero</h2>
           <form className={styles.form} key={current.point.id} onSubmit={(event) => {
